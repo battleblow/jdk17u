@@ -70,13 +70,13 @@ static bool process_read_data(struct ps_prochandle* ph, uintptr_t addr, char *bu
   int rc = ptrace(PT_IO, ph->pid, (caddr_t) &piod, 0);
 
   if (rc < 0 || errno != 0) {
-    print_error("ptrace(PT_IO, ..) failed with errno = %d for %d bytes @ %lx, %d bytes read\n",
+    print_debug("ptrace(PT_IO, ..) failed with errno = %d for %d bytes @ %lx, %d bytes read\n",
         errno, size, addr, piod.piod_len);
     return false;
   }
 
   if (piod.piod_len < size) {
-    print_error("ptrace(PT_IO, ..) failed to read %d bytes @ %lx, %d bytes read\n",
+    print_debug("ptrace(PT_IO, ..) failed to read %d bytes @ %lx, %d bytes read\n",
         size, addr, piod.piod_len);
     return false;
   }
@@ -223,7 +223,7 @@ static bool read_lib_info(struct ps_prochandle* ph) {
 
   freep = kinfo_getvmmap(ph->pid, &cnt);
   if (freep == NULL) {
-      print_debug("can't get vm map for pid\n", ph->pid);
+      print_debug("can't get vm map for pid %d\n", ph->pid);
       return false;
   }
 
